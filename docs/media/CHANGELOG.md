@@ -11,6 +11,10 @@ The main breaking change is that iterating a heap no longer consumes it. Address
 - `HeapAsync.iterator()` returns the same as `toArray()`, the same as `Heap.iterator()`, and does not consume the heap.
 - Adds iteration benchmarks.
 
+### 3.0.1
+
+- Improves the performance of `add` when the heap is at its limit. Thanks to @g4lb for the contribution.
+
 ### 3.0.0
 
 The main breaking changes are that `setLimit` and `_applyLimit` methods of the HeapAsync class are now async, that setting the `limit` property of HeapAsync applies the limit on the next `add`, and that `add` returns `false` when the heap is at its limit and the element is not better than the worst one.
