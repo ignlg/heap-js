@@ -338,7 +338,7 @@ To do:
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). Latest: **3.0.0**, see [Migrating from v2 to v3](#migrating-from-v2-to-v3).
+See [CHANGELOG.md](CHANGELOG.md). Latest: **3.0.1**, see [Migrating from v2 to v3](#migrating-from-v2-to-v3).
 
 ## Sponsor
 

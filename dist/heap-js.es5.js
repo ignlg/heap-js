@@ -1496,7 +1496,7 @@ var HeapAsync = /** @class */ (function () {
      */
     HeapAsync.prototype._worstIndex = function () {
         return __awaiter(this, void 0, void 0, function () {
-            var arr, len, start, worstIdx, i;
+            var arr, len, start, worstIdx, worst, i, el;
             return __generator$1(this, function (_a) {
                 switch (_a.label) {
                     case 0:
@@ -1506,14 +1506,19 @@ var HeapAsync = /** @class */ (function () {
                             return [2 /*return*/, -1];
                         start = len >> 1;
                         worstIdx = start;
+                        if (start === len - 1)
+                            return [2 /*return*/, worstIdx]; // Single leaf
+                        worst = arr[start];
                         i = start + 1;
                         _a.label = 1;
                     case 1:
                         if (!(i < len)) return [3 /*break*/, 4];
-                        return [4 /*yield*/, this.compare(arr[i], arr[worstIdx])];
+                        el = arr[i];
+                        return [4 /*yield*/, this.compare(el, worst)];
                     case 2:
                         if ((_a.sent()) > 0) {
                             worstIdx = i;
+                            worst = el;
                         }
                         _a.label = 3;
                     case 3:
@@ -2589,9 +2594,14 @@ var Heap = /** @class */ (function () {
             return -1;
         var start = len >> 1; // First leaf
         var worstIdx = start;
+        if (start === len - 1)
+            return worstIdx; // Single leaf
+        var worst = arr[start];
         for (var i = start + 1; i < len; i++) {
-            if (this.compare(arr[i], arr[worstIdx]) > 0) {
+            var el = arr[i];
+            if (this.compare(el, worst) > 0) {
                 worstIdx = i;
+                worst = el;
             }
         }
         return worstIdx;
