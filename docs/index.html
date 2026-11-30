@@ -6,6 +6,10 @@
 <a id="installation" class="tsd-anchor"></a><h2 class="tsd-anchor-link">Installation<a href="#installation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">install</span><span class="hl-1"> </span><span class="hl-2">heap-js</span><br/><br/><span class="hl-0">yarn</span><span class="hl-1"> </span><span class="hl-2">add</span><span class="hl-1"> </span><span class="hl-2">heap-js</span><br/><br/><span class="hl-0">pnpm</span><span class="hl-1"> </span><span class="hl-2">add</span><span class="hl-1"> </span><span class="hl-2">heap-js</span>
 </code><button type="button">Copy</button></pre>
 
+<p>Prereleases of the next version are published with the <code>next</code> tag:</p>
+<pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">install</span><span class="hl-1"> </span><span class="hl-2">heap-js@next</span>
+</code><button type="button">Copy</button></pre>
+
 <a id="migrating-from-v3-to-v4" class="tsd-anchor"></a><h2 class="tsd-anchor-link">Migrating from v3 to v4<a href="#migrating-from-v3-to-v4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2><p>Iterating a heap no longer consumes it. Addressing <a href="https://github.com/ignlg/heap-js/issues/660">#660</a>.</p>
 <ul>
 <li><code>for (const value of heap)</code>, <code>[...heap]</code>, <code>Array.from(heap)</code>, and destructuring iterate in order of priority and leave the heap intact. In v3 they emptied it, the same as calling <code>pop()</code> in a loop.</li>
