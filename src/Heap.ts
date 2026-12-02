@@ -377,7 +377,8 @@ export class Heap<T> implements Iterable<T> {
    */
   addAll(elements: Array<T>): boolean {
     const start = this.length;
-    for (let j = 0; j < elements.length; j++) {
+    const length = elements.length;
+    for (let j = 0; j < length; j++) {
       this.heapArray.push(elements[j]);
     }
     for (let i = start; i < this.heapArray.length; i++) {
