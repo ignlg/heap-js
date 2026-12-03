@@ -1,5 +1,9 @@
 # Changelog
 
+### 4.1.0
+
+- Fixes `addAll` never returning when given the heap's own array, such as the array passed to `heapify`. Thanks to @mayankdhingra02 for the contribution.
+
 ### 4.0.0
 
 The main breaking change is that iterating a heap no longer consumes it. Addressing [#660](https://github.com/ignlg/heap-js/issues/660). See [Migrating from v3 to v4](README.md#migrating-from-v3-to-v4).
