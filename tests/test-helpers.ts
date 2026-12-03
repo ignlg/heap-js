@@ -27,3 +27,24 @@ export const equalUnsortedArrays = (array: any[], values: any[]) => {
     expect(array).toContainEqual(value);
   }
 };
+
+export const aliasCases = [
+  { name: 'min heap', compare: (a: number, b: number) => a - b, limit: 0 },
+  { name: 'max heap', compare: (a: number, b: number) => b - a, limit: 0 },
+  { name: 'limited min heap', compare: (a: number, b: number) => a - b, limit: 4 },
+  { name: 'limited max heap', compare: (a: number, b: number) => b - a, limit: 4 },
+];
+
+/**
+ * Makes `values.push` throw once the array grows past twice its current length,
+ * so a self-appending `addAll` fails fast instead of hanging the test run.
+ */
+export const boundAppends = (values: number[]) => {
+  const maxLength = values.length * 2;
+  return jest.spyOn(values, 'push').mockImplementation((...items: number[]) => {
+    if (values.length + items.length > maxLength) {
+      throw new Error('addAll appended more than the original input');
+    }
+    return Array.prototype.push.apply(values, items);
+  });
+};

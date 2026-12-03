@@ -190,6 +190,7 @@ export declare class Heap<T> implements Iterable<T> {
     /**
      * Adds an array of elements to the heap.
      * Similar as: {@link push}(element, element, ...).
+     * Passing the heap's own array (e.g. the one given to heapify) adds a copy of every element.
      * @param {Array} elements Elements to be added
      * @return {Boolean} true
      */

@@ -383,7 +383,7 @@ To do:
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). Latest: **4.0.0**, see [Migrating from v3 to v4](#migrating-from-v3-to-v4).
+See [CHANGELOG.md](CHANGELOG.md). Latest: **4.0.1**. Upgrading from v3? See [Migrating from v3 to v4](#migrating-from-v3-to-v4).
 
 ## Sponsor
 

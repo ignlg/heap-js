@@ -1,5 +1,5 @@
 import Heap from '../../src/Heap';
-import { customBottom, customTop, customValues, someValues } from '../test-helpers';
+import { aliasCases, boundAppends, customBottom, customTop, customValues, someValues } from '../test-helpers';
 
 describe('Heap instances', function () {
   const heaps = [
@@ -1184,5 +1184,31 @@ describe('bottom(n)', function () {
           .slice(-n)
       );
     }
+  });
+});
+
+describe('Heap#addAll() with the array passed to heapify', function () {
+  it.each(aliasCases)('duplicates the original values in a $name', function ({ compare, limit }) {
+    const values = [3, 1, 4, 1, 2];
+    const heap = Heap.heapify(values, compare);
+    heap.limit = limit;
+    const original = values.slice();
+    const expected = original.concat(original).sort(compare);
+    if (limit) expected.length = limit;
+    const push = boundAppends(values);
+    try {
+      expect(heap.addAll(values)).toBe(true);
+    } finally {
+      push.mockRestore();
+    }
+    expect(heap.heapArray).toBe(values);
+    expect(Array.from(heap.drain())).toEqual(expected);
+  });
+
+  it('does not add anything for an empty aliased array', function () {
+    const values: number[] = [];
+    const heap = Heap.heapify(values);
+    expect(heap.addAll(values)).toBe(true);
+    expect(values).toEqual([]);
   });
 });
