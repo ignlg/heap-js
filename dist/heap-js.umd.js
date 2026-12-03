@@ -502,17 +502,19 @@
         /**
          * Adds an array of elements to the heap.
          * Similar as: push(element, element, ...).
+         * Passing the heap's own array (e.g. the one given to heapify) adds a copy of every element.
          * @param {Array} elements Elements to be added
          * @return {Boolean} true
          */
         HeapAsync.prototype.addAll = function (elements) {
             return __awaiter(this, void 0, void 0, function () {
-                var start, j, i;
+                var start, length, j, i;
                 return __generator$1(this, function (_a) {
                     switch (_a.label) {
                         case 0:
                             start = this.length;
-                            for (j = 0; j < elements.length; j++) {
+                            length = elements.length;
+                            for (j = 0; j < length; j++) {
                                 this.heapArray.push(elements[j]);
                             }
                             i = start;
@@ -2044,12 +2046,14 @@
         /**
          * Adds an array of elements to the heap.
          * Similar as: {@link push}(element, element, ...).
+         * Passing the heap's own array (e.g. the one given to heapify) adds a copy of every element.
          * @param {Array} elements Elements to be added
          * @return {Boolean} true
          */
         Heap.prototype.addAll = function (elements) {
             var start = this.length;
-            for (var j = 0; j < elements.length; j++) {
+            var length = elements.length;
+            for (var j = 0; j < length; j++) {
                 this.heapArray.push(elements[j]);
             }
             for (var i = start; i < this.heapArray.length; i++) {
