@@ -1,5 +1,13 @@
 import HeapAsync from '../../src/HeapAsync';
-import { customBottom, customTop, customValues, equalUnsortedArrays, someValues } from '../test-helpers';
+import {
+  aliasCases,
+  boundAppends,
+  customBottom,
+  customTop,
+  customValues,
+  equalUnsortedArrays,
+  someValues,
+} from '../test-helpers';
 
 async function collect<T>(iterable: AsyncIterable<T>): Promise<T[]> {
   const result: T[] = [];
@@ -972,5 +980,31 @@ describe('HeapAsync#sortedIterator() with random data', function () {
       expect(await collect(heap.sortedIterator())).toEqual(data.sort((a, b) => a - b));
       expect(heap.toArray()).toEqual(before);
     }
+  });
+});
+
+describe('HeapAsync#addAll() with the array passed to heapify', function () {
+  it.each(aliasCases)('duplicates the original values in a $name', async function ({ compare, limit }) {
+    const values = [3, 1, 4, 1, 2];
+    const heap = await HeapAsync.heapify(values, async (a, b) => compare(a, b));
+    await heap.setLimit(limit);
+    const original = values.slice();
+    const expected = original.concat(original).sort(compare);
+    if (limit) expected.length = limit;
+    const push = boundAppends(values);
+    try {
+      expect(await heap.addAll(values)).toBe(true);
+    } finally {
+      push.mockRestore();
+    }
+    expect(heap.heapArray).toBe(values);
+    expect(await collect(heap.drain())).toEqual(expected);
+  });
+
+  it('does not add anything for an empty aliased array', async function () {
+    const values: number[] = [];
+    const heap = await HeapAsync.heapify(values);
+    expect(await heap.addAll(values)).toBe(true);
+    expect(values).toEqual([]);
   });
 });
