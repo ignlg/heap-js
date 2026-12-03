@@ -372,12 +372,14 @@ export class HeapAsync<T> implements AsyncIterable<T> {
   /**
    * Adds an array of elements to the heap.
    * Similar as: push(element, element, ...).
+   * Passing the heap's own array (e.g. the one given to heapify) adds a copy of every element.
    * @param {Array} elements Elements to be added
    * @return {Boolean} true
    */
   async addAll(elements: Array<T>): Promise<boolean> {
     const start = this.length;
-    for (let j = 0; j < elements.length; j++) {
+    const length = elements.length;
+    for (let j = 0; j < length; j++) {
       this.heapArray.push(elements[j]);
     }
     for (let i = start; i < this.heapArray.length; i++) {
