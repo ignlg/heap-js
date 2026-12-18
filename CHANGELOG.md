@@ -1,5 +1,9 @@
 # Changelog
 
+### 4.0.2
+
+- Fixes limits of `2 ** 32` or more wrapping to a smaller value in `Heap` and `HeapAsync`, which made the heap drop items. Thanks to @starkbbk for the contribution.
+
 ### 4.0.1
 
 - Fixes `addAll` never returning when given the heap's own array, such as the array passed to `heapify`. Thanks to @mayankdhingra02 for the contribution.
