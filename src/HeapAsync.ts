@@ -573,10 +573,10 @@ export class HeapAsync<T> implements AsyncIterable<T> {
    * @param {Number} _l Limit value. Negative, Infinity, or NaN set the limit to 0.
    */
   set limit(_l: number) {
-    if (_l < 0 || isNaN(_l)) {
+    if (_l <= 0 || !isFinite(_l)) {
       this._limit = 0;
     } else {
-      this._limit = ~~_l;
+      this._limit = Math.floor(_l);
     }
   }
 
