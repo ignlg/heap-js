@@ -810,11 +810,11 @@ var HeapAsync = /** @class */ (function () {
          * @param {Number} _l Limit value. Negative, Infinity, or NaN set the limit to 0.
          */
         set: function (_l) {
-            if (_l < 0 || isNaN(_l)) {
+            if (_l <= 0 || !isFinite(_l)) {
                 this._limit = 0;
             }
             else {
-                this._limit = ~~_l;
+                this._limit = Math.floor(_l);
             }
         },
         enumerable: false,
@@ -2240,13 +2240,13 @@ var Heap = /** @class */ (function () {
          * @see setLimit
          */
         set: function (_l) {
-            if (_l < 0 || isNaN(_l)) {
+            if (_l <= 0 || !isFinite(_l)) {
                 // NaN, negative, and Infinity are treated as 0
                 this._limit = 0;
             }
             else {
                 // truncating a floating-point number to an integer
-                this._limit = ~~_l;
+                this._limit = Math.floor(_l);
             }
             this._applyLimit();
         },
