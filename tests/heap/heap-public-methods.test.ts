@@ -342,6 +342,12 @@ describe('Heap instances', function () {
           expect(heap.length).toEqual(values.length + extraValues.length);
           expect(heap.check()).not.toBeDefined();
         });
+        it('should not wrap large limits to a smaller capacity', function () {
+          heap.init(values);
+          heap.limit = 2 ** 32 + 1;
+          expect(heap.length).toEqual(values.length);
+          expect(heap.limit).toEqual(2 ** 32 + 1);
+        });
         it('should not limit the heap length if the limit is 0', function () {
           heap.init(values);
           expect(heap.length).toEqual(values.length);
