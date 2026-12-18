@@ -901,6 +901,15 @@ describe('HeapAsync hybrid _applyLimit', function () {
     expect(await heap.check()).toBeUndefined();
   });
 
+  it('setLimit preserves capacities above the 32-bit range', async function () {
+    const heap = new HeapAsync<number>(async (a, b) => a - b);
+    await heap.push(3, 1, 2);
+    await heap.setLimit(2 ** 32 + 1);
+    expect(heap.length).toBe(3);
+    expect(heap.limit).toBe(2 ** 32 + 1);
+    expect(await heap.setLimit(Infinity)).toBe(0);
+  });
+
   it('setLimit with NaN returns NaN and sets limit to 0', async function () {
     const heap = new HeapAsync<number>(async (a, b) => a - b);
     expect(await heap.setLimit(NaN)).toBe(NaN);
